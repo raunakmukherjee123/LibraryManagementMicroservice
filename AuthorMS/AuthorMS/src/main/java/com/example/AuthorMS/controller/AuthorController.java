@@ -114,15 +114,15 @@ public class AuthorController {
     public ResponseEntity<?> updateAuthorEmailById(@PathVariable("id") Integer id, @RequestBody
                                                    AuthorEmail authorEmail)
     {
-        authorService.updateEmailById(id,authorEmail);
+        AuthorResponse authorResponse = authorService.updateEmailById(id,authorEmail);
 
         APIResponse apiResponse=APIResponse.builder()
                 .timestamp(Instant.now())
                 .success(true)
                 .code(HttpStatus.OK)
                 .status(HttpStatus.OK.value())
-                .data("Email of author id = "+id+" has been updated")
-                .message("Email has been updated")
+                .data(authorResponse)
+                .message("Email of author id = "+id+" has been updated")
                 .build();
 
         return new ResponseEntity<>(apiResponse,HttpStatus.OK);

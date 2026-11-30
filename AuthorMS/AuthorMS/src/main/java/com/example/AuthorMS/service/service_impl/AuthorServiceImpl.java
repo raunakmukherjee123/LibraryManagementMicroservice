@@ -127,7 +127,7 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     @Override
-    public void updateEmailById(Integer id, AuthorEmail authorEmail) {
+    public AuthorResponse updateEmailById(Integer id, AuthorEmail authorEmail) {
         Author author=authorRepository.findById(id)
                 .orElseThrow(()->new AuthorNotFoundException("Author of id = "+id+" not found to be updated"));
 
@@ -136,6 +136,14 @@ public class AuthorServiceImpl implements AuthorService {
             author.setEmailId(authorEmail.getEmail());
         }
 
-        authorRepository.save(author);
+        Author savedAuthor = authorRepository.save(author);
+
+        return AuthorResponse.builder()
+                .emailId(savedAuthor.getEmailId())
+                .total_books(savedAuthor.getTotal_books())
+                .rating(savedAuthor.getRating())
+                .name(savedAuthor.getName())
+                .age(savedAuthor.getAge())
+                .build();
     }
 }

@@ -17,5 +17,5 @@ public interface AuthorService {
 
     PageResponse<?> getAllAuthors(int pageNo, int pageSize, String sortBy);
 
-    void updateEmailById(Integer id, AuthorEmail authorEmail);
+    AuthorResponse updateEmailById(Integer id, AuthorEmail authorEmail);
 }
