@@ -78,7 +78,7 @@ public class AuthorController {
     }
 
     @GetMapping("/{name}")
-    public ResponseEntity<?> getAuthorById(@PathVariable("name") String name)
+    public ResponseEntity<?> getAuthorByName(@PathVariable("name") String name)
     {
         AuthorResponse authorResponse=authorService.findByName(name);
 
@@ -86,6 +86,23 @@ public class AuthorController {
                 .code(HttpStatus.CREATED)
                 .status(HttpStatus.CREATED.value())
                 .message("Data of Author of name = "+name+" has been fetched")
+                .data(authorResponse)
+                .success(true)
+                .timestamp(Instant.now())
+                .build();
+
+        return new ResponseEntity<>(apiResponse,HttpStatus.OK);
+    }
+
+    @GetMapping("/{emailId}")
+    public ResponseEntity<?> getAuthorByEmailId(@PathVariable("emailId") String emailId)
+    {
+        AuthorResponse authorResponse=authorService.findByEmailId(emailId);
+
+        APIResponse apiResponse=APIResponse.builder()
+                .code(HttpStatus.CREATED)
+                .status(HttpStatus.CREATED.value())
+                .message("Data of Author of email id = "+emailId+" has been fetched")
                 .data(authorResponse)
                 .success(true)
                 .timestamp(Instant.now())

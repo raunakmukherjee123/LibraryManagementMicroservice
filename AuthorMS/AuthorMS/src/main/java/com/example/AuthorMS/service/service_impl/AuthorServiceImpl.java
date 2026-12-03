@@ -163,4 +163,21 @@ public class AuthorServiceImpl implements AuthorService {
                 .emailId(authorProjections.getEmailId())
                 .build();
     }
+
+    @Override
+    public AuthorResponse findByEmailId(String emailId) {
+        AuthorProjections authorProjections=authorRepository.findAuthorProjectionByEmailId(emailId);
+
+        if(authorProjections==null) {
+            throw new AuthorNotFoundException("No author found");
+        }
+
+        return AuthorResponse.builder()
+                .total_books(authorProjections.getTotal_books())
+                .age(authorProjections.getAge())
+                .rating(authorProjections.getRating())
+                .name(authorProjections.getName())
+                .emailId(authorProjections.getEmailId())
+                .build();
+    }
 }

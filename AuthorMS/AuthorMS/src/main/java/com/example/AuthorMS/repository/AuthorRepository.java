@@ -44,4 +44,15 @@ public interface AuthorRepository extends JpaRepository<Author,Integer> {
             where a.name=:name
             """)
     AuthorProjections findAuthorProjectionByName(@Param("name") String name);
+
+    @Query(value = """
+            select a.name as name,
+            a.age as age,
+            a.emailId as emailId,
+            a.rating as rating,
+            a.total_books as total_books
+            from Author a
+            where a.emailId=:emailId
+            """)
+    AuthorProjections findAuthorProjectionByEmailId(@Param("emailId") String emailId);
 }

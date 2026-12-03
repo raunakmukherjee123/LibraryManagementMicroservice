@@ -20,4 +20,6 @@ public interface AuthorService {
     AuthorResponse updateEmailById(Integer id, AuthorEmail authorEmail);
 
     AuthorResponse findByName(String name);
+
+    AuthorResponse findByEmailId(String emailId);
 }
