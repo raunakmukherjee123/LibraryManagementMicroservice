@@ -68,7 +68,24 @@ public class AuthorController {
         APIResponse apiResponse=APIResponse.builder()
                 .code(HttpStatus.CREATED)
                 .status(HttpStatus.CREATED.value())
-                .message("Author has been added")
+                .message("Data of Author of id = "+id+" has been fetched")
+                .data(authorResponse)
+                .success(true)
+                .timestamp(Instant.now())
+                .build();
+
+        return new ResponseEntity<>(apiResponse,HttpStatus.OK);
+    }
+
+    @GetMapping("/{name}")
+    public ResponseEntity<?> getAuthorById(@PathVariable("name") String name)
+    {
+        AuthorResponse authorResponse=authorService.findByName(name);
+
+        APIResponse apiResponse=APIResponse.builder()
+                .code(HttpStatus.CREATED)
+                .status(HttpStatus.CREATED.value())
+                .message("Data of Author of name = "+name+" has been fetched")
                 .data(authorResponse)
                 .success(true)
                 .timestamp(Instant.now())

@@ -146,4 +146,21 @@ public class AuthorServiceImpl implements AuthorService {
                 .age(savedAuthor.getAge())
                 .build();
     }
+
+    @Override
+    public AuthorResponse findByName(String name) {
+        AuthorProjections authorProjections=authorRepository.findAuthorProjectionByName(name);
+
+        if(authorProjections==null) {
+            throw new AuthorNotFoundException("No author found");
+        }
+
+        return AuthorResponse.builder()
+                .total_books(authorProjections.getTotal_books())
+                .age(authorProjections.getAge())
+                .rating(authorProjections.getRating())
+                .name(authorProjections.getName())
+                .emailId(authorProjections.getEmailId())
+                .build();
+    }
 }
