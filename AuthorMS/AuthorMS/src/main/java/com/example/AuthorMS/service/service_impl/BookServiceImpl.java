@@ -2,7 +2,11 @@ package com.example.AuthorMS.service.service_impl;
 
 import com.example.AuthorMS.dto.request.BookRequest;
 import com.example.AuthorMS.dto.response.BookResponse;
+import com.example.AuthorMS.exception_handling.AuthorNotFoundException;
+import com.example.AuthorMS.models.Author;
 import com.example.AuthorMS.models.Book;
+import com.example.AuthorMS.repository.AuthorRepository;
+import com.example.AuthorMS.repository.BookRepository;
 import com.example.AuthorMS.service.BookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,7 +15,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 
-    private final
+    private final BookRepository bookRepository;
+    private final AuthorRepository authorRepository;
 
     @Override
     public BookResponse add(BookRequest bookRequest) {
@@ -23,6 +28,20 @@ public class BookServiceImpl implements BookService {
         book.setIsIssued(bookRequest.getIsIssued());
         book.setTotal_pages(bookRequest.getTotal_pages());
 
+        Author author=authorRepository.findById(bookRequest.getAuthorId())
+                .orElseThrow(()->new AuthorNotFoundException("No author found"));
 
+        book.setAuthor(author);
+
+        Book savedBook=bookRepository.save(book);
+
+        return BookResponse.builder()
+                .genre(savedBook.getGenre())
+                .price(savedBook.getPrice())
+                .title(savedBook.getTitle())
+                .total_pages(savedBook.getTotal_pages())
+                .authorId(savedBook.getAuthor().getId())
+                .isIssued(savedBook.getIsIssued())
+                .build();
     }
 }
