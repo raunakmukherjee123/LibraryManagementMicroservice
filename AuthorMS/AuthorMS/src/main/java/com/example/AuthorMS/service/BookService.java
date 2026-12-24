@@ -5,4 +5,6 @@ import com.example.AuthorMS.dto.response.BookResponse;
 
 public interface BookService {
     BookResponse add(BookRequest bookRequest);
+
+    BookResponse getBookById(Integer id);
 }

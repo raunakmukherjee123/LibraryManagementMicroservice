@@ -3,6 +3,7 @@ package com.example.AuthorMS.service.service_impl;
 import com.example.AuthorMS.dto.request.BookRequest;
 import com.example.AuthorMS.dto.response.BookResponse;
 import com.example.AuthorMS.exception_handling.AuthorNotFoundException;
+import com.example.AuthorMS.exception_handling.BookNotFoundException;
 import com.example.AuthorMS.models.Author;
 import com.example.AuthorMS.models.Book;
 import com.example.AuthorMS.repository.AuthorRepository;
@@ -42,6 +43,21 @@ public class BookServiceImpl implements BookService {
                 .total_pages(savedBook.getTotal_pages())
                 .authorId(savedBook.getAuthor().getId())
                 .isIssued(savedBook.getIsIssued())
+                .build();
+    }
+
+    @Override
+    public BookResponse getBookById(Integer id) {
+        Book book=bookRepository.findById(id)
+                .orElseThrow(()->new BookNotFoundException("No book found of this id"));
+
+        return BookResponse.builder()
+                .isIssued(book.getIsIssued())
+                .genre(book.getGenre())
+                .price(book.getPrice())
+                .authorId(book.getAuthor().getId())
+                .total_pages(book.getTotal_pages())
+                .title(book.getTitle())
                 .build();
     }
 }
