@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 public class BookRequest {
     private String title;
 
-    private Integer total_pages;
+    private Integer totalPages;
 
     private  Boolean isIssued;
 

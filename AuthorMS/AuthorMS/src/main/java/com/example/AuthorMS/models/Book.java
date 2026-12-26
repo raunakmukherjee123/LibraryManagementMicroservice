@@ -22,7 +22,7 @@ public class Book
     @Column(unique = true)
     private String title;
 
-    private Integer total_pages;
+    private Integer totalPages;
 
     private  Boolean isIssued;
 

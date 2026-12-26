@@ -27,7 +27,7 @@ public class BookServiceImpl implements BookService {
         book.setTitle(bookRequest.getTitle());
         book.setPrice(bookRequest.getPrice());
         book.setIsIssued(bookRequest.getIsIssued());
-        book.setTotal_pages(bookRequest.getTotal_pages());
+        book.setTotalPages(bookRequest.getTotalPages());
 
         Author author=authorRepository.findById(bookRequest.getAuthorId())
                 .orElseThrow(()->new AuthorNotFoundException("No author found"));
@@ -40,7 +40,7 @@ public class BookServiceImpl implements BookService {
                 .genre(savedBook.getGenre())
                 .price(savedBook.getPrice())
                 .title(savedBook.getTitle())
-                .total_pages(savedBook.getTotal_pages())
+                .total_pages(savedBook.getTotalPages())
                 .authorId(savedBook.getAuthor().getId())
                 .isIssued(savedBook.getIsIssued())
                 .build();
@@ -56,7 +56,7 @@ public class BookServiceImpl implements BookService {
                 .genre(book.getGenre())
                 .price(book.getPrice())
                 .authorId(book.getAuthor().getId())
-                .total_pages(book.getTotal_pages())
+                .total_pages(book.getTotalPages())
                 .title(book.getTitle())
                 .build();
     }
