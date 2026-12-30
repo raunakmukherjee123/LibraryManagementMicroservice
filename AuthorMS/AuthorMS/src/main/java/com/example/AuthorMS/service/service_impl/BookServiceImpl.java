@@ -6,6 +6,7 @@ import com.example.AuthorMS.exception_handling.AuthorNotFoundException;
 import com.example.AuthorMS.exception_handling.BookNotFoundException;
 import com.example.AuthorMS.models.Author;
 import com.example.AuthorMS.models.Book;
+import com.example.AuthorMS.projections.AuthorProjections;
 import com.example.AuthorMS.repository.AuthorRepository;
 import com.example.AuthorMS.repository.BookRepository;
 import com.example.AuthorMS.service.BookService;
@@ -29,8 +30,20 @@ public class BookServiceImpl implements BookService {
         book.setIsIssued(bookRequest.getIsIssued());
         book.setTotalPages(bookRequest.getTotalPages());
 
-        Author author=authorRepository.findById(bookRequest.getAuthorId())
-                .orElseThrow(()->new AuthorNotFoundException("No author found"));
+        AuthorProjections authorProjection=authorRepository.findAuthorProjectionById(bookRequest.getAuthorId());
+
+         if(authorProjection==null)
+         {
+             throw new AuthorNotFoundException("No author found of id = "+bookRequest.getAuthorId());
+         }
+
+         Author author=new Author();
+
+         author.setEmailId(authorProjection.getEmailId());
+         author.setTotal_books(authorProjection.getTotal_books());
+         author.setAge(authorProjection.getAge());
+         author.setName(authorProjection.getName());
+         author.setRating(authorProjection.getRating());
 
         book.setAuthor(author);
 
