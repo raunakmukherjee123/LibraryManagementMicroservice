@@ -3,6 +3,7 @@ package com.example.AuthorMS.controller;
 import com.example.AuthorMS.dto.request.BookRequest;
 import com.example.AuthorMS.dto.response.APIResponse;
 import com.example.AuthorMS.dto.response.BookResponse;
+import com.example.AuthorMS.dto.response.PageResponse;
 import com.example.AuthorMS.service.BookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -48,5 +49,26 @@ public class BookController {
                 .build();
 
         return new ResponseEntity<>(apiResponse,HttpStatus.OK);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<?> getAllAuthors(
+            @RequestParam(value = "pageNo",defaultValue = "0",required = false) int pageNo,
+            @RequestParam(value = "pageSize",defaultValue = "10",required = false) int pageSize,
+            @RequestParam(value = "sortBy",defaultValue = "id",required = false) String sortBy
+    )
+    {
+        PageResponse<?> pageResponse=bookService.getAllBooks(pageNo,pageSize,sortBy);
+
+        APIResponse apiResponse=APIResponse.builder()
+                .code(HttpStatus.CREATED)
+                .status(HttpStatus.CREATED.value())
+                .message("All the books info")
+                .data(pageResponse)
+                .success(true)
+                .timestamp(Instant.now())
+                .build();
+
+        return new ResponseEntity<>(apiResponse,HttpStatus.CREATED);
     }
 }

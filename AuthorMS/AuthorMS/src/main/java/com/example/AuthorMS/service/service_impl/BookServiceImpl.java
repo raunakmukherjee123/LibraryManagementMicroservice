@@ -2,16 +2,24 @@ package com.example.AuthorMS.service.service_impl;
 
 import com.example.AuthorMS.dto.request.BookRequest;
 import com.example.AuthorMS.dto.response.BookResponse;
+import com.example.AuthorMS.dto.response.PageResponse;
 import com.example.AuthorMS.exception_handling.AuthorNotFoundException;
 import com.example.AuthorMS.exception_handling.BookNotFoundException;
 import com.example.AuthorMS.models.Author;
 import com.example.AuthorMS.models.Book;
 import com.example.AuthorMS.projections.AuthorProjections;
+import com.example.AuthorMS.projections.BookProjections;
 import com.example.AuthorMS.repository.AuthorRepository;
 import com.example.AuthorMS.repository.BookRepository;
 import com.example.AuthorMS.service.BookService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -72,5 +80,17 @@ public class BookServiceImpl implements BookService {
                 .total_pages(book.getTotalPages())
                 .title(book.getTitle())
                 .build();
+    }
+
+    @Override
+    public PageResponse<?> getAllBooks(int pageNo, int pageSize, String sortBy) {
+        Pageable pageable= PageRequest.of(pageNo,pageSize, Sort.by(sortBy));
+
+        Page<BookProjections> page=bookRepository.findAllBook(pageable);
+
+        List<BookProjections> bookProjectionsList=page.getContent();
+
+        List<BookResponse> bookResponseList=bookProjectionsList.stream()
+                .map()
     }
 }
