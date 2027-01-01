@@ -5,6 +5,7 @@ import com.example.AuthorMS.dto.response.BookResponse;
 import com.example.AuthorMS.dto.response.PageResponse;
 import com.example.AuthorMS.exception_handling.AuthorNotFoundException;
 import com.example.AuthorMS.exception_handling.BookNotFoundException;
+import com.example.AuthorMS.mapper.BookMapper;
 import com.example.AuthorMS.models.Author;
 import com.example.AuthorMS.models.Book;
 import com.example.AuthorMS.projections.AuthorProjections;
@@ -20,6 +21,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -27,6 +29,7 @@ public class BookServiceImpl implements BookService {
 
     private final BookRepository bookRepository;
     private final AuthorRepository authorRepository;
+    private final BookMapper bookMapper;
 
     @Override
     public BookResponse add(BookRequest bookRequest) {
@@ -61,7 +64,7 @@ public class BookServiceImpl implements BookService {
                 .genre(savedBook.getGenre())
                 .price(savedBook.getPrice())
                 .title(savedBook.getTitle())
-                .total_pages(savedBook.getTotalPages())
+                .totalPages(savedBook.getTotalPages())
                 .authorId(savedBook.getAuthor().getId())
                 .isIssued(savedBook.getIsIssued())
                 .build();
@@ -77,7 +80,7 @@ public class BookServiceImpl implements BookService {
                 .genre(book.getGenre())
                 .price(book.getPrice())
                 .authorId(book.getAuthor().getId())
-                .total_pages(book.getTotalPages())
+                .totalPages(book.getTotalPages())
                 .title(book.getTitle())
                 .build();
     }
@@ -91,6 +94,11 @@ public class BookServiceImpl implements BookService {
         List<BookProjections> bookProjectionsList=page.getContent();
 
         List<BookResponse> bookResponseList=bookProjectionsList.stream()
-                .map()
+                .map(bookProjections -> bookMapper.BookProjectionToBookResponse(bookProjections))
+                .collect(Collectors.toList());
+
+        return PageResponse.builder()
+
+                .build();
     }
 }

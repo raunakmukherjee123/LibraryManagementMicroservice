@@ -9,7 +9,7 @@ import lombok.Data;
 public class BookResponse {
     private String title;
 
-    private Integer total_pages;
+    private Integer totalPages;
 
     private  Boolean isIssued;
 

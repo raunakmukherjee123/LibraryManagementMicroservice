@@ -10,4 +10,6 @@ public interface BookProjections {
     public Boolean getIsIssued();
 
     public Genre getGenre();
+
+    public Integer getPrice();
 }

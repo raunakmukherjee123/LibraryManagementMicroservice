@@ -13,7 +13,8 @@ public interface BookRepository extends JpaRepository<Book,Integer> {
             SELECT b.title as title,
             b.totalPages as totalPages,
             b.isIssued as isIssued,
-            b.genre as genre
+            b.genre as genre,
+            b.price as price
             FROM BOOK b
             """)
     Page<BookProjections> findAllBook(Pageable pageable);
